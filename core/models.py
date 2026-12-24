@@ -1,7 +1,6 @@
 from datetime import datetime
 from sqlalchemy import String, Integer, Boolean, DateTime, ForeignKey, Text, UniqueConstraint
 from sqlalchemy.orm import Mapped, mapped_column
-from pgvector.sqlalchemy import Vector
 from core.database import Base
 
 
@@ -55,5 +54,5 @@ class Chunk(Base):
     document_id: Mapped[str] = mapped_column(ForeignKey("documents.id"), nullable=False)
     text: Mapped[str] = mapped_column(Text, nullable=False)
     section: Mapped[str] = mapped_column(String(255), default="")
-    embedding: Mapped[list[float] | None] = mapped_column(Vector(384), nullable=True)
+    embedding: Mapped[str | None] = mapped_column(Text, nullable=True)
     
